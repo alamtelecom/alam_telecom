@@ -1,12 +1,11 @@
 <!-- admin -->
- 
 
 {% extends "admin/_base_admin.html" %}
 {% block title %}Dashboard | Alam Telecom Admin{% endblock %}
 {% block content %}
 <div class="admin-card admin-card-wide">
   <h1>Price PDF Manager</h1>
-  <p class="admin-sub">Upload a PDF for any brand. Uploading a new one automatically deletes and replaces the old one.</p>
+  <p class="admin-sub">Upload a PDF for Battery prices. Uploading a new one automatically replaces the old one, or use Delete to remove it.</p>
 
   {% for row in grid %}
   <h2 class="admin-cat-heading">{{ row.category.name }}</h2>
@@ -31,6 +30,17 @@
           {{ "Replace PDF" if item.exists else "Upload PDF" }}
         </button>
       </form>
+
+      {% if item.exists %}
+      <form method="POST"
+            action="{{ url_for('admin.delete_pdf', category_slug=row.category.slug, brand_slug=item.group.slug) }}"
+            onsubmit="return confirm('Are you sure you want to delete this PDF?');"
+            style="margin-top: 10px;">
+        <button type="submit" class="partner-manage-delete" style="width: 100%;">
+          Delete PDF
+        </button>
+      </form>
+      {% endif %}
     </div>
     {% endfor %}
   </div>
