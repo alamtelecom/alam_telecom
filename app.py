@@ -1,22 +1,17 @@
 # app.py
 
-# app.py ke top par:
-from admin import admin_bp, load_partners
-
 import os
 import secrets
 
 from flask import Flask, render_template
 
-from admin import admin_bp
+from admin import admin_bp, load_partners
 
 app = Flask(__name__)
 
 # ---------------------------------------------------------------------------
 # Secret key: needed for admin login sessions. Auto-generated once and saved
-# to instance/secret_key.txt so it stays the same across restarts (if it
-# changed every restart, everyone would get logged out each time you run
-# the app).
+# to instance/secret_key.txt so it stays the same across restarts.
 # ---------------------------------------------------------------------------
 _instance_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "instance")
 os.makedirs(_instance_dir, exist_ok=True)
@@ -45,7 +40,7 @@ STORE_INFO = {
 SERVICES = [
     {
         "name": "Genuine Spare Parts",
-        "desc": "Displays, batteries, charging ports, camera modules, speakers, motherboard parts and more \u2014 for every major brand. Charging cables are genuine and sold as new, not repaired.",
+        "desc": "Displays, batteries, charging ports, camera modules, speakers, motherboard parts and more — for every major brand. Charging cables are genuine and sold as new, not repaired.",
     },
     {
         "name": "Mobile Repairing",
@@ -64,31 +59,16 @@ CATEGORIES = [
     {"name": "Charging Cables & Adapters (Genuine, Sold New)", "icon": "cable"},
 ]
 
-# filename (without extension) must match an image in static/images/brands/
-# e.g. BRANDS entry "Vivo" looks for static/images/brands/vivo.png
 BRANDS = [
     "iPhone", "Samsung", "Pixel", "Nothing", "OnePlus", "Oppo", "Vivo",
     "Realme", "iQOO", "Tecno", "Infinix", "Moto", "Itel", "Lava",
 ]
 
-# ---------------------------------------------------------------------------
-# Price list PDFs.
-#
-# Two levels:
-#   1. Parts Price page shows categories (Display, Battery, ...)
-#   2. Clicking a category shows brand buttons; clicking a brand opens its PDF.
-#
-# Put PDFs in static/pdfs/<category-slug>/<brand-slug>.pdf using the exact
-# slugs below. To add a new category: add an entry to PRICE_CATEGORIES and
-# create the matching static/pdfs/<slug>/ folder with one PDF per brand group.
-# ---------------------------------------------------------------------------
 PRICE_CATEGORIES = [
     {"name": "Display", "icon": "display", "slug": "display"},
     {"name": "Battery", "icon": "battery", "slug": "battery"},
 ]
 
-# Brand buttons shown inside every category. logos list = filenames (without
-# .png) from static/images/brands/ used to show the logo(s) on the button.
 BRAND_GROUPS = [
     {"name": "iPhone", "slug": "iphone", "logos": ["iphone"]},
     {"name": "Samsung", "slug": "samsung", "logos": ["samsung"]},
@@ -100,7 +80,6 @@ BRAND_GROUPS = [
     {"name": "Infinix, Tecno & Itel", "slug": "infinix-tecno-itel", "logos": ["infinix", "tecno", "itel"]},
     {"name": "Lava", "slug": "lava", "logos": ["lava"]},
 ]
-
 
 app.config["PRICE_CATEGORIES"] = PRICE_CATEGORIES
 app.config["BRAND_GROUPS"] = BRAND_GROUPS
@@ -155,6 +134,20 @@ def price_category(slug):
         category=category,
         brand_groups=BRAND_GROUPS,
         active_page="prices",
+    )
+
+
+@app.route("/order")
+def order():
+    whatsapp_number = STORE_INFO.get("whatsapp", "919910732766")
+    message = "Hello Alam Telecom! Mujhe mobile parts ka order place karna hai."
+    whatsapp_url = f"https://wa.me/{whatsapp_number}?text={message.replace(' ', '%20')}"
+    
+    return render_template(
+        "order.html",
+        store=STORE_INFO,
+        whatsapp_url=whatsapp_url,
+        active_page="order",
     )
 
 
