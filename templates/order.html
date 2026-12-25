@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Order Online | {{ store.name }}{% endblock %}
+
+{% block content %}
+<section class="order-page-section" style="padding: 70px 20px; min-height: 75vh; display: flex; align-items: center; justify-content: center;">
+  <div class="order-card-box" style="max-width: 680px; width: 100%; background: #121212; border: 1px solid #ff7a00; border-radius: 12px; padding: 40px 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); text-align: center; animation: fadeInUp 0.5s ease-out both;">
+    
+    <span style="display: inline-block; background: rgba(255,122,0,0.15); color: #ff7a00; border: 1px solid rgba(255,122,0,0.3); padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; margin-bottom: 15px;"
+          data-en="Fast & Reliable"
+          data-hi="तेज़ और भरोसेमंद">
+      Fast & Reliable
+    </span>
+
+    <h1 style="color: #ff7a00; font-size: 2.2rem; margin-bottom: 12px; font-family: 'Rajdhani', sans-serif; font-weight: 700;"
+        data-en="How to Place Your Order"
+        data-hi="ऑर्डर कैसे प्लेस करें?">
+      How to Place Your Order
+    </h1>
+
+    <p style="color: #aaa; font-size: 0.95rem; margin-bottom: 30px;"
+       data-en="Follow these simple steps to confirm your parts order quickly."
+       data-hi="अपना मोबाइल पार्ट्स ऑर्डर जल्दी कन्फर्म करने के लिए इन आसान स्टेप्स को फॉलो करें।">
+      Follow these simple steps to confirm your parts order quickly.
+    </p>
+
+    <div style="text-align: left; background: #181818; border: 1px solid #282828; border-radius: 8px; padding: 24px; margin-bottom: 32px; line-height: 1.8; color: #ddd; font-size: 1rem;">
+      <p style="margin-bottom: 16px;">
+        <span style="color: #ff7a00; font-weight: 700; margin-right: 8px;">01.</span>
+        <strong data-en="Check Price & Stock:" data-hi="रेट और स्टॉक पता करें:">Check Price & Stock:</strong>
+        <span data-en="Contact us first to check current wholesale rates and availability for your required parts."
+              data-hi="आपको जो भी पार्ट्स चाहिए, पहले हमसे संपर्क करके उनका लेटेस्ट होलसेल रेट और स्टॉक पता कर लें।">
+          Contact us first to check current wholesale rates and availability for your required parts.
+        </span>
+      </p>
+
+      <p style="margin-bottom: 16px;">
+        <span style="color: #ff7a00; font-weight: 700; margin-right: 8px;">02.</span>
+        <strong data-en="Send Order on WhatsApp:" data-hi="व्हाट्सएप पर लिस्ट भेजें:">Send Order on WhatsApp:</strong>
+        <span data-en="Once prices are confirmed, share your final item list directly on WhatsApp."
+              data-hi="रेट कन्फर्म होने के बाद अपने सामान की फाइनल लिस्ट सीधे व्हाट्सएप पर भेजें।">
+          Once prices are confirmed, share your final item list directly on WhatsApp.
+        </span>
+      </p>
+
+      <p style="margin-bottom: 0;">
+        <span style="color: #ff7a00; font-weight: 700; margin-right: 8px;">03.</span>
+        <strong data-en="Payment Screenshot:" data-hi="पेमेंट स्क्रीनशॉट शेयर करें:">Payment Screenshot:</strong>
+        <span data-en="Complete your payment and share the transaction screenshot for instant packaging and dispatch."
+              data-hi="पेमेंट पूरा करें और स्क्रीनशॉट शेयर करें ताकि आपका पार्सल तुरंत पैक करके डिस्पैच किया जा सके।">
+          Complete your payment and share the transaction screenshot for instant packaging and dispatch.
+        </span>
+      </p>
+    </div>
+
+    <a href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="whatsapp-order-btn" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #25D366; color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-size: 1.1rem; font-weight: 700; transition: transform 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 4px 15px rgba(37,211,102,0.35);">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.54 1.772.82 2.79.82 3.18 0 5.767-2.586 5.768-5.766 0-3.18-2.586-5.766-5.767-5.766zm9.969 5.828c0 5.523-4.477 10-10 10-1.709 0-3.315-.432-4.724-1.189l-5.276 1.389 1.414-5.17c-.826-1.46-1.304-3.14-1.304-4.93 0-5.523 4.477-10 10-10s10 4.477 10 10z"/>
+      </svg>
+      <span data-en="Chat & Order on WhatsApp" data-hi="व्हाट्सएप पर चैट और ऑर्डर करें">Chat & Order on WhatsApp</span>
+    </a>
+
+  </div>
+</section>
+
+<style>
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.whatsapp-order-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.55) !important;
+}
+</style>
+{% endblock %}
