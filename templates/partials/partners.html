@@ -1,56 +1,45 @@
 <!-- PARTNERS / COLLABORATIONS SECTION -->
 {% if partners is defined and partners is not none and partners|length > 0 %}
-<section id="partners" class="partners-section">
-  <div class="container">
-    <div class="section-header text-center">
-      <span class="section-tag">
-        {% if session.get('lang') == 'hi' %}हमारा नेटवर्क{% else %}Our Network{% endif %}
-      </span>
-      <h2 class="section-title">
-        {% if session.get('lang') == 'hi' %}
-          हमारे <span class="highlight">सहयोगी</span>
-        {% else %}
-          Our <span class="highlight">Collaborations</span>
-        {% endif %}
+<section id="partners" class="at-partners-section">
+  <div class="at-partners-container">
+    <div class="at-partners-header">
+      <span class="at-partners-eyebrow" data-en="Our Network" data-hi="हमारा नेटवर्क">Our Network</span>
+      <h2 class="at-partners-title">
+        <span data-en="Our" data-hi="हमारे">Our</span>
+        <span class="at-accent" data-en="Collaborations" data-hi="सहयोगी">Collaborations</span>
       </h2>
-      <p class="section-subtitle">
-        {% if session.get('lang') == 'hi' %}
-          हम केवल भरोसेमंद और प्रमाणित ब्रांड्स के साथ काम करते हैं।
-        {% else %}
-          We work exclusively with trusted, certified brands to deliver genuine parts.
-        {% endif %}
+      <p class="at-partners-sub"
+         data-en="We work exclusively with trusted, certified brands to deliver genuine parts."
+         data-hi="हम केवल भरोसेमंद और प्रमाणित ब्रांड्स के साथ काम करते हैं।">
+        We work exclusively with trusted, certified brands to deliver genuine parts.
       </p>
     </div>
 
-    <div class="partners-grid">
+    <div class="at-partners-grid">
       {% for p in partners %}
-      <div class="partner-card">
-        <div class="partner-badge">
-          {% if session.get('lang') == 'hi' %}
-            {{ p.badge_hi if p.badge_hi else p.badge_en }}
-          {% else %}
-            {{ p.badge_en }}
-          {% endif %}
-        </div>
+      <div class="at-partner-card">
+        <span class="at-partner-badge"
+              data-en="{{ p.badge_en or 'Authorized Partner' }}"
+              data-hi="{{ p.badge_hi or p.badge_en or 'अधिकृत पार्टनर' }}">
+          {{ p.badge_en or 'Authorized Partner' }}
+        </span>
 
-        <div class="partner-logo-box">
+        <div class="at-partner-logo">
           <img src="{{ url_for('static', filename=p.logo) }}" alt="{{ p.name }}" loading="lazy">
         </div>
 
-        <h3 class="partner-name">{{ p.name }}</h3>
+        <h3 class="at-partner-name">{{ p.name }}</h3>
 
-        <p class="partner-desc">
-          {% if session.get('lang') == 'hi' %}
-            {{ p.desc_hi if p.desc_hi else p.desc }}
-          {% else %}
-            {{ p.desc }}
-          {% endif %}
+        <p class="at-partner-desc"
+           data-en="{{ p.desc }}"
+           data-hi="{{ p.desc_hi or p.desc }}">
+          {{ p.desc }}
         </p>
 
         {% if p.tags %}
-        <div class="partner-tags">
+        <div class="at-partner-tags">
           {% for tag in p.tags %}
-          <span class="partner-tag">{{ tag }}</span>
+          <span class="at-partner-tag">{{ tag }}</span>
           {% endfor %}
         </div>
         {% endif %}
@@ -59,4 +48,126 @@
     </div>
   </div>
 </section>
+
+<style>
+.at-partners-section {
+  padding: 64px 20px;
+}
+.at-partners-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.at-partners-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.at-partners-eyebrow {
+  display: inline-block;
+  color: #ff7a00;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.at-partners-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0 0 10px;
+}
+.at-partners-title .at-accent {
+  color: #ff7a00;
+}
+.at-partners-sub {
+  color: #9aa0a6;
+  font-size: 0.95rem;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.at-partners-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
+  justify-content: center;
+  gap: 24px;
+}
+.at-partner-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #121212;
+  border: 1px solid #262626;
+  border-radius: 14px;
+  padding: 36px 24px 28px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.at-partner-card:hover {
+  transform: translateY(-4px);
+  border-color: #ff7a00;
+}
+.at-partner-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #ff7a00;
+  color: #000;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.at-partner-logo {
+  width: 140px;
+  height: 110px;
+  background: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  margin: 10px 0 18px;
+  overflow: hidden;
+}
+.at-partner-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.at-partner-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.04em;
+  margin: 0 0 10px;
+}
+.at-partner-desc {
+  color: #b0b3b8;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0 0 18px;
+}
+.at-partner-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: auto;
+}
+.at-partner-tag {
+  font-size: 0.75rem;
+  color: #d4d4d4;
+  border: 1px solid #333;
+  background: #1a1a1a;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+</style>
 {% endif %}
