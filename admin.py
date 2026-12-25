@@ -188,20 +188,20 @@ def logout():
 @login_required
 def dashboard():
     price_categories = current_app.config["PRICE_CATEGORIES"]
-    brand_groups = current_app.config["BRAND_GROUPS"]
     pdf_root = os.path.join(current_app.static_folder, "pdfs")
 
     grid = []
     for cat in price_categories:
-        row = {"category": cat, "brands": []}
-        for group in brand_groups:
-            pdf_path = os.path.join(pdf_root, cat["slug"], group["slug"] + ".pdf")
-            row["brands"].append({
-                "group": group,
-                "exists": os.path.exists(pdf_path),
-                "url": url_for("static", filename=f"pdfs/{cat['slug']}/{group['slug']}.pdf"),
+        if cat["slug"] == "battery":
+            pdf_path = os.path.join(pdf_root, "battery", "all.pdf")
+            grid.append({
+                "category": cat,
+                "brands": [{
+                    "group": {"name": "All Battery Prices (Single PDF)", "slug": "all"},
+                    "exists": os.path.exists(pdf_path),
+                    "url": url_for("static", filename="pdfs/battery/all.pdf"),
+                }],
             })
-        grid.append(row)
 
     return render_template("admin/dashboard.html", grid=grid)
 
@@ -209,13 +209,8 @@ def dashboard():
 @admin_bp.route("/upload/<category_slug>/<brand_slug>", methods=["POST"])
 @login_required
 def upload_pdf(category_slug, brand_slug):
-    price_categories = current_app.config["PRICE_CATEGORIES"]
-    brand_groups = current_app.config["BRAND_GROUPS"]
-
-    valid_category = any(c["slug"] == category_slug for c in price_categories)
-    valid_brand = any(g["slug"] == brand_slug for g in brand_groups)
-    if not valid_category or not valid_brand:
-        flash("Unknown category or brand.")
+    if category_slug != "battery" or brand_slug != "all":
+        flash("Currently only the single Battery PDF can be uploaded.")
         return redirect(url_for("admin.dashboard"))
 
     file = request.files.get("pdf_file")
@@ -228,16 +223,33 @@ def upload_pdf(category_slug, brand_slug):
         flash("Only PDF files are allowed.")
         return redirect(url_for("admin.dashboard"))
 
-    folder = os.path.join(current_app.static_folder, "pdfs", category_slug)
+    folder = os.path.join(current_app.static_folder, "pdfs", "battery")
     os.makedirs(folder, exist_ok=True)
-    target_path = os.path.join(folder, brand_slug + ".pdf")
+    target_path = os.path.join(folder, "all.pdf")
 
     if os.path.exists(target_path):
         os.remove(target_path)
     file.save(target_path)
 
-    flash(f"Updated PDF for {brand_slug} in {category_slug}.")
+    flash("Battery price list PDF updated successfully.")
     return redirect(url_for("admin.dashboard"))
+
+@admin_bp.route("/delete/<category_slug>/<brand_slug>", methods=["POST"])
+@login_required
+def delete_pdf(category_slug, brand_slug):
+    if category_slug != "battery" or brand_slug != "all":
+        flash("Currently only the single Battery PDF can be deleted.")
+        return redirect(url_for("admin.dashboard"))
+
+    target_path = os.path.join(current_app.static_folder, "pdfs", "battery", "all.pdf")
+    if os.path.exists(target_path):
+        os.remove(target_path)
+        flash("Battery price list PDF deleted.")
+    else:
+        flash("No PDF found to delete.")
+
+    return redirect(url_for("admin.dashboard"))
+
 
 
 @admin_bp.route("/change-password", methods=["GET", "POST"])
